@@ -12,8 +12,12 @@ jobs:
       packages: write
 
     steps:
+      # This repo uses SHA-256 object IDs, which actions/checkout can't fetch yet,
+      # so clone with plain git instead.
       - name: Checkout
-        uses: actions/checkout@v4
+        run: |
+          git clone --depth 1 --branch "${GITHUB_REF_NAME}" \
+            "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" .
 
       - name: Log in to GHCR
         uses: docker/login-action@v3
